@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 50% 20%, #2b1b4d 0%, #14092e 55%, #0a0518 100%);
+  display: grid; place-items: center; min-height: 100vh; padding: 12px;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+#stage { position: relative; width: min(1280px, 100%); }
+canvas {
+  display: block; width: 100%; height: auto; border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.65), 0 0 0 3px rgba(255,183,94,.35);
+  background: #f7b267;
+}
+#touch { display: none; }
+@media (pointer: coarse) {
+  #touch {
+    display: flex; justify-content: space-between; position: absolute;
+    left: 10px; right: 10px; bottom: 10px; pointer-events: none;
+  }
+  #touch .pad { display: flex; gap: 8px; }
+  #touch button {
+    pointer-events: auto; width: 58px; height: 58px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.7); background: rgba(20,10,40,.45);
+    color: #fff; font-size: 22px; touch-action: none;
+  }
+}
